@@ -52,3 +52,122 @@ body{font-family:var(--font),ui-sans-serif,system-ui,-apple-system,"Segoe UI",sa
 .medkit input[type=color]{height:40px;width:100%;padding:3px}
 @media(max-width:560px){.mk-tabs{margin-right:-4px}.medkit .formgrid label.full{grid-column:auto}}
 .medkit .timer-face{font-size:48px;font-weight:750;letter-spacing:2px;text-align:center;padding:18px;color:var(--ac);font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   Visual Med Study Kit em rosa — cabeçalho, abas em pílula,
+   cartões macios, quadro semanal, cronômetro, relógio e gráfico
+   ============================================================ */
+:root{--display:"Fraunces","Playfair Display",Georgia,"Iowan Old Style",serif;--hand:"Caveat","Bradley Hand",cursive;--font:Nunito;--sunk:#fbeaf1;--line:#f0dce5;--r:16px;--shadow:0 1px 2px rgba(166,105,133,.07),0 6px 18px rgba(166,105,133,.08)}
+:root[data-theme=dark]{--sunk:#3b2a36;--line:#4a3543}
+body{font-family:var(--font),"Avenir Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
+h2{font-size:27px;letter-spacing:0}h3{font-size:17px;font-weight:600}
+.hand{font-family:var(--hand);color:var(--ac);letter-spacing:0;text-transform:none;font-weight:400}
+.eyebrow{font-weight:800;letter-spacing:.1em}
+.app{max-width:1320px;padding:18px 20px 36px}
+.box,.stat{border-radius:var(--r);border-color:transparent;box-shadow:var(--shadow)}
+.stat .big{font-family:var(--display);font-weight:500}
+.big{font-family:var(--display);font-weight:500;letter-spacing:0}
+.primary{border-radius:999px;padding:9px 18px}
+.formactions button,.box>button:not(.primary){border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px}
+.formactions button:hover,.box>button:not(.primary):hover{background:var(--ac2);color:var(--tx)}
+.formactions button:disabled{opacity:.45;cursor:default}
+.filters input,.filters select,.formgrid input,.formgrid select,.weekpick select,.dayselect input,.box textarea,.sectionhead>select{border-radius:10px}
+.sectionhead>select{background:var(--bg);border:1px solid var(--bd);padding:7px 10px}
+.topicrow{transition:background .15s}
+.calday{border-radius:12px}
+
+/* cabeçalho */
+header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;padding:6px 0 4px}
+.title h1{font-size:clamp(28px,4.2vw,42px);line-height:1.05;margin:0}
+.title h1 em{font-style:italic;color:var(--ac);font-weight:500}
+.titlerow{display:flex;gap:12px;align-items:center}
+.sprig{width:46px;height:46px;flex:none}
+.tagline{font-size:24px;margin-left:8px}
+.titlep{margin:6px 0 0;color:var(--mut);max-width:620px}
+.topright{display:flex;align-items:center;gap:12px}
+.topright .themebtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);display:grid;place-items:center;padding:0}
+
+/* abas em pílula (sticky) */
+nav.tabs{display:flex;gap:4px;margin:18px 0 18px;position:sticky;top:8px;z-index:6;box-shadow:var(--shadow);overflow-x:auto;background:var(--sunk);padding:5px;border-radius:999px;width:fit-content;max-width:100%;scrollbar-width:thin}
+nav.tabs button{background:none;border:0;border-radius:999px;padding:7px 15px;font-weight:800;color:var(--mut);white-space:nowrap;font-size:13px}
+nav.tabs button:hover{color:var(--tx)}
+nav.tabs button.navactive{color:var(--ac);background:var(--card);box-shadow:var(--shadow)}
+
+/* relógio */
+.clockcard{display:flex;flex-direction:column;align-items:flex-start;gap:0;background:var(--ac2);border-radius:var(--r);padding:8px 18px 10px;transform:rotate(-1.2deg);box-shadow:var(--shadow);min-width:170px}
+.box .clockcard{transform:none;margin:8px 0 14px;background:var(--sunk);padding:12px 20px}
+.clockhand{font-size:24px;line-height:1;margin-bottom:0}
+.clocktime{font-family:var(--display);font-size:36px;line-height:1.05;font-weight:500;color:var(--ac);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.box .clocktime{font-size:44px}
+.clockdate{font-size:12px;color:var(--mut);text-transform:capitalize}
+
+/* cronômetro */
+.timercard{display:flex;flex-direction:column}
+.timerdisplay{font-family:var(--display);font-size:clamp(46px,8vw,66px);font-weight:500;text-align:center;color:var(--ac);font-variant-numeric:tabular-nums;padding:14px 0 10px;letter-spacing:1px;background:linear-gradient(180deg,transparent,var(--ac2) 140%);border-radius:var(--r)}
+.timerbtns{justify-content:center;margin:6px 0 4px}
+.timerbtns .primary{min-width:130px}
+.timeropts{margin-top:14px}
+.statuschip{font-size:11px;font-weight:800;border-radius:999px;padding:3px 11px;background:var(--sunk);color:var(--mut);white-space:nowrap}
+.statuschip.on{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}
+.timerfoot{display:grid;gap:6px;font-size:13px;margin:4px 0 8px}
+.goalbar{height:8px}
+.nomt{margin:0!important;gap:4px;align-items:center}
+.inlinecontrols.nomt button{padding:6px 12px}
+
+/* quadro semanal */
+.weekboardgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.daycol{display:grid;grid-template-rows:auto auto 70px auto;gap:6px;background:var(--sunk);border:2px solid transparent;border-radius:18px;padding:11px 8px 10px;text-align:center;color:var(--tx);min-width:0}
+.daycol:hover{border-color:var(--bd)}
+.daycol.istoday{border-color:var(--ac);background:var(--ac2)}
+.daycol.ispast .dayhours{color:var(--mut)}
+.dayhead{display:flex;flex-direction:column;line-height:1.2}
+.dayhead b{font-family:var(--display);font-size:17px;font-weight:600}
+.dayhead small{font-size:11px;color:var(--mut)}
+.dayhours{font-weight:800;font-size:14px;color:var(--ac);font-variant-numeric:tabular-nums}
+.daybar{display:flex;align-items:flex-end;justify-content:center;height:70px}
+.daybar i{display:block;width:60%;max-width:34px;border-radius:9px 9px 4px 4px;background:var(--ac);transition:height .3s}
+.daymeta{font-size:10px;color:var(--mut);line-height:1.3;min-height:13px}
+.weeksummary{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd);font-size:13px;color:var(--mut)}
+.weeksummary b{color:var(--tx);font-family:var(--display);font-size:18px;font-weight:600}
+
+/* tabela por semana */
+.weekstablewrap{overflow-x:auto}
+.weekstable{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:12.5px;min-width:620px}
+.weekstable th,.weekstable td{padding:8px 10px;text-align:center;background:var(--sunk);font-variant-numeric:tabular-nums}
+.weekstable thead th{background:none;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px}
+.weekstable tbody th{text-align:left;border-radius:12px 0 0 12px;font-weight:700;white-space:nowrap}
+.weekstable td:last-child{border-radius:0 12px 12px 0}
+.weekstable td{color:var(--mut)}
+.weekstable td.has{color:var(--tx);font-weight:700;background:color-mix(in srgb,var(--ac) 10%,var(--sunk))}
+.weekstable td.tot{color:var(--ac);background:var(--ac2)}
+.weekstable tbody tr{cursor:pointer}
+.weekstable tbody tr.sel th,.weekstable tbody tr.sel td{box-shadow:inset 0 2px 0 var(--ac),inset 0 -2px 0 var(--ac)}
+.weekstable tbody tr:hover td,.weekstable tbody tr:hover th{filter:brightness(.98)}
+
+/* gráfico dos simulados */
+.chartscroll{overflow-x:auto}
+.chartsvg{width:100%;min-width:520px;height:auto;display:block}
+.chartsvg .gridline{stroke:var(--bd);stroke-width:1;stroke-dasharray:3 4}
+.chartsvg .axislabel{fill:var(--mut);font-size:11px;font-family:var(--font),sans-serif}
+.chartsvg .axislabel.sub{font-size:9.5px;opacity:.85}
+.chartsvg .axislabel.unit{font-weight:700;font-size:10.5px}
+.chartsvg .barvalue{fill:var(--tx);font-size:12px;font-weight:800;font-family:var(--font),sans-serif}
+.chartsvg .chartbar{fill:color-mix(in srgb,var(--ac) 38%,var(--card));stroke:var(--ac);stroke-width:1.2}
+.chartsvg .chartline{stroke:var(--green);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chartsvg .chartdot{fill:var(--card);stroke:var(--green);stroke-width:2.4}
+.chartlegend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--mut);margin-top:6px}
+.chartlegend span{display:flex;align-items:center;gap:7px}
+.lgbar{width:14px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--ac) 38%,var(--card));border:1.5px solid var(--ac);display:inline-block}
+.lgline{width:18px;height:0;border-top:3px solid var(--green);border-radius:2px;display:inline-block}
+.chartsummary{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd);font-size:13px}
+.chartsummary .up{color:var(--green)}.chartsummary .down{color:var(--red)}
+
+/* painel inicial: seis cartões e alinhamentos */
+.stats6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.homeT{align-items:start}
+@media(max-width:850px){header.top{grid-template-columns:1fr}.topright{justify-content:space-between}.stats6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.weekboardgrid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(84px,1fr);overflow-x:auto;padding-bottom:6px}.tagline{display:block;margin:0}.clockcard{transform:none}nav.tabs{border-radius:20px}.clocktime{font-size:30px}.box .clocktime{font-size:36px}}
+.grid>*{min-width:0}
+.box{min-width:0}
+.clockdate{text-transform:none!important}.clockdate::first-letter{text-transform:uppercase}
